@@ -217,8 +217,8 @@
   .arch-in .sign{position:absolute;right:11%;bottom:5%;font-size:56px;line-height:1;z-index:2}
   /* Ảnh thật hiện ra sau khi phác thảo vẽ xong */
   .arch-in .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 20%}
-  .has-photo .sketch{position:relative;z-index:1}
-  .has-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  .arch-in.has-photo .sketch{position:relative;z-index:1}
+  .arch-in.has-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
                     background:linear-gradient(transparent 55%,rgba(58,14,36,.6))}
   .page.show .has-photo .photo{animation:photoin 1.4s 2.1s cubic-bezier(.2,.7,.2,1) both}
   .page.show .has-photo .sketch{animation:fadeout .9s 2.3s forwards}
@@ -420,9 +420,9 @@ const PROFILE = {
   dinhhuong: ["Stylist", "Makeup Artist", "Model"],
   avatar: "avatar.png",   // để trống "" = chỉ hiện bản phác thảo
   monhoc: "Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo",
-  facebook: "",            // link Facebook
-  email: "",               // email
-  phone: ""                // số Zalo
+  facebook: "https://www.facebook.com/hoang.ngoc.linh.279670",
+  email: "Linhhoang.2317@gmail.com",
+  phone: "0944728965"      // số Zalo
 };
 
 // File báo cáo PDF: đặt cùng thư mục với index.html
