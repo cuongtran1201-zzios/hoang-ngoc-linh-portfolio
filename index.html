@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hoang-ngoc-linh-portfolio.vercel.app/">
 <meta property="og:title" content="Hoàng Ngọc Linh · Portfolio Thiết kế thời trang">
-<meta property="og:description" content="Stylist · Photographer. Các bài thực hành học phần Nhập môn Công nghệ số và ứng dụng AI – Lớp TC08, K19B.">
+<meta property="og:description" content="Stylist · Model · Makeup Artist. Các bài thực hành học phần Nhập môn Công nghệ số và ứng dụng AI – Lớp K19B-TKTT.">
 <meta property="og:image" content="https://hoang-ngoc-linh-portfolio.vercel.app/avatar.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="avatar.png">
@@ -284,7 +284,19 @@
     .grid{grid-template-columns:repeat(2,1fr)}
     .story{grid-template-columns:1fr;gap:10px}
   }
+  header{-webkit-backdrop-filter:blur(10px)}
+  a,button{-webkit-tap-highlight-color:transparent}
   @media (max-width:560px){
+    .hero{padding:36px 20px 32px;border-radius:22px}
+    .hero h1{font-size:44px;margin:14px 0 22px}
+    .arch{width:200px;height:256px}
+    .arch-in .sign{font-size:42px}
+    .badge{width:70px;height:70px;font-size:12px;left:-16px}
+    .info{font-size:15px}
+    .track{font-size:24px}
+    h2.title,.story h2{font-size:22px}
+    .detail h1{font-size:36px}
+    .btns .btn{flex:1 1 auto;justify-content:center}
     .brand div{display:none}
     .menu a{padding:8px 10px;font-size:14px}
     .grid{grid-template-columns:1fr}
@@ -436,12 +448,12 @@
    ========================================================== */
 const PROFILE = {
   name: "Hoàng Ngọc Linh",
-  lop: "TC08 · K19B",      // để trống = "Đang cập nhật"
-  mssv: "",                // mã sinh viên
+  lop: "K19B-TKTT",        // để trống = "Đang cập nhật"
+  mssv: "2554040107",      // mã sinh viên
   nganh: "Thiết kế thời trang",
   truong: "Đại học Sư phạm Nghệ thuật Trung ương",
   sothich: "Chụp ảnh nghệ thuật, chụp ảnh đường phố, phối đồ",
-  dinhhuong: ["Stylist", "Photographer"],
+  dinhhuong: ["Stylist", "Model", "Makeup Artist"],
   avatar: "avatar.png",   // để trống "" = chỉ hiện bản phác thảo
   monhoc: "Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo",
   facebook: "https://www.facebook.com/hoang.ngoc.linh.279670",
@@ -511,7 +523,7 @@ const LESSONS = [
     title: "Hợp tác", titleItalic: "trong môi trường số.",
     short: "Hợp tác trong môi trường số",
     page: 38,
-    noidung: "Bài tập nhóm: tổ chức cuộc họp trực tuyến 25 phút trên Google Meet cho Nhóm Sáng Tạo Thời Trang Bền Vững (5 thành viên, lớp TC08 – K19B) để điều phối dự án bộ sưu tập thời trang tái chế ứng dụng CLO 3D. Mình là nhóm trưởng và chủ trì cuộc họp.",
+    noidung: "Bài tập nhóm: tổ chức cuộc họp trực tuyến 25 phút trên Google Meet cho Nhóm Sáng Tạo Thời Trang Bền Vững (5 thành viên, lớp K19B-TKTT) để điều phối dự án bộ sưu tập thời trang tái chế ứng dụng CLO 3D. Mình là nhóm trưởng và chủ trì cuộc họp.",
     buocTitle: "Quy trình",
     buoc: [
       "Gửi thư mời qua Google Calendar trước 24 giờ, kèm link Meet, agenda 5 mục và file Lookbook",
@@ -575,7 +587,7 @@ if (PROFILE.avatar) {
 $("caption").textContent = PROFILE.name + (PROFILE.lop ? " · " + PROFILE.lop : "");
 
 // Marquee
-const words = ["Stylist","Photographer","Fashion Design","Styling","Street Photography"];
+const words = ["Stylist","Model","Makeup Artist","Fashion Design","Photography"];
 const once = words.map(w=>`<span>${w}</span><i>✦</i>`).join("");
 $("track").innerHTML = once + once + once + once;
 
@@ -701,7 +713,8 @@ function onScroll(){
   header.classList.toggle("scrolled", y > 10);
   toTop.classList.toggle("show", y > 500);
   const p = document.querySelector(".page.show .portrait");
-  if (p && !reduce && y < 1000) p.style.translate = `0 ${y * 0.12}px`;
+  if (p && !reduce && innerWidth > 900 && y < 1000) p.style.translate = `0 ${y * 0.12}px`;
+  else if (p) p.style.translate = "";
 }
 let ticking = false;
 addEventListener("scroll", () => {
