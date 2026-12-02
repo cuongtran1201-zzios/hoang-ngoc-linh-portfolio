@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hoàng Ngọc Linh · Portfolio</title>
+<meta name="description" content="Portfolio của Hoàng Ngọc Linh – sinh viên Thiết kế thời trang, Trường Đại học Sư phạm Nghệ thuật Trung ương. Các bài thực hành học phần Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo.">
+<meta name="theme-color" content="#3a0e24">
+<!-- Thẻ xem trước khi chia sẻ link (Zalo, Facebook, Messenger...) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hoang-ngoc-linh-portfolio.vercel.app/">
+<meta property="og:title" content="Hoàng Ngọc Linh · Portfolio Thiết kế thời trang">
+<meta property="og:description" content="Stylist · Photographer. Các bài thực hành học phần Nhập môn Công nghệ số và ứng dụng AI – Lớp TC08, K19B.">
+<meta property="og:image" content="https://hoang-ngoc-linh-portfolio.vercel.app/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -247,6 +257,19 @@
   .totop.show{opacity:1;transform:none;pointer-events:auto}
   .totop.show:hover{transform:rotate(180deg) scale(1.08)}
 
+  /* Ảnh minh họa bài + phóng to */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+  .gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+  .gallery img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{font-size:13px;color:var(--muted);padding:8px 12px;line-height:1.4}
+  .lightbox{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
+            background:rgba(30,8,20,.88);opacity:0;pointer-events:none;transition:opacity .3s;cursor:zoom-out}
+  .lightbox.show{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:95vw;max-height:82vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.94);transition:transform .35s}
+  .lightbox.show img{transform:none}
+  .lightbox p{color:#fff;margin-top:14px;text-align:center;font-size:15px}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
@@ -405,6 +428,7 @@
   </div>
 </footer>
 <button class="totop" id="totop" aria-label="Lên đầu trang" title="Lên đầu trang"></button>
+<div class="lightbox" id="lightbox"><img id="lbImg" alt=""><p id="lbCap"></p></div>
 
 <script>
 /* ==========================================================
@@ -417,7 +441,7 @@ const PROFILE = {
   nganh: "Thiết kế thời trang",
   truong: "Đại học Sư phạm Nghệ thuật Trung ương",
   sothich: "Chụp ảnh nghệ thuật, chụp ảnh đường phố, phối đồ",
-  dinhhuong: ["Stylist", "Makeup Artist", "Model"],
+  dinhhuong: ["Stylist", "Photographer"],
   avatar: "avatar.png",   // để trống "" = chỉ hiện bản phác thảo
   monhoc: "Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo",
   facebook: "https://www.facebook.com/hoang.ngoc.linh.279670",
@@ -501,6 +525,32 @@ const LESSONS = [
   }
 ];
 
+// Ảnh minh họa từng bài: đặt file ảnh cạnh index.html với đúng tên.
+// Ảnh nào chưa có file sẽ tự ẩn, không bị lỗi.
+const ANH = {
+  1: [
+    { src: "bai1-1.png", cap: "Tạo thư mục mới: chuột phải → New → Folder" },
+    { src: "bai1-2.png", cap: "Sao chép tệp vào thư mục TaiLieu" },
+    { src: "bai1-3.png", cap: "Khôi phục tệp từ Recycle Bin bằng Restore" }
+  ],
+  2: [
+    { src: "bai2-1.png", cap: "Bảng 1: Phân bố tài liệu theo loại nguồn" },
+    { src: "bai2-2.png", cap: "Bảng 2: Xếp hạng độ tin cậy của 12 nguồn" }
+  ],
+  3: [
+    { src: "bai3-1.png", cap: "Kết quả prompt Nâng cao: sơ đồ phân tích phom áo" },
+    { src: "bai3-2.png", cap: "Bảng màu Pantone gợi ý cho áo Capelet" },
+    { src: "bai3-3.png", cap: "Bài tập tình huống theo thang Bloom" }
+  ],
+  4: [
+    { src: "bai4-1.png", cap: "Thư mời họp gửi qua Google Calendar" },
+    { src: "bai4-2.png", cap: "Cuộc họp 5 thành viên trên Google Meet" },
+    { src: "bai4-3.png", cap: "Biểu quyết bằng Polls, đồng thuận 100%" },
+    { src: "bai4-4.png", cap: "Biên bản và Action Items trên Google Drive" }
+  ]
+};
+LESSONS.forEach((l, i) => l.anh = ANH[i + 1] || []);
+
 /* ========================================================== */
 
 const PENDING = '<span class="pending">Đang cập nhật</span>';
@@ -525,7 +575,7 @@ if (PROFILE.avatar) {
 $("caption").textContent = PROFILE.name + (PROFILE.lop ? " · " + PROFILE.lop : "");
 
 // Marquee
-const words = ["Stylist","Makeup Artist","Model","Photography","Fashion Design"];
+const words = ["Stylist","Photographer","Fashion Design","Styling","Street Photography"];
 const once = words.map(w=>`<span>${w}</span><i>✦</i>`).join("");
 $("track").innerHTML = once + once + once + once;
 
@@ -567,6 +617,11 @@ function renderLesson(n){
     <div class="block"><h2>${l.buocTitle}</h2><ul>${l.buoc.map(b=>`<li>${b}</li>`).join("")}</ul></div>
     <div class="block"><h2>Mục tiêu</h2><p>${l.muctieu}</p></div>
     <div class="block"><h2>${l.ketquaTitle}</h2><p>${l.ketqua}</p></div>
+    ${l.anh.length ? `<div class="block"><h2>Hình ảnh minh họa</h2><div class="gallery">${l.anh.map(a => `
+      <figure data-src="${a.src}" data-cap="${a.cap}">
+        <img src="${a.src}" alt="${a.cap}" loading="lazy" onerror="imgFail(this)">
+        <figcaption>${a.cap}</figcaption>
+      </figure>`).join("")}</div></div>` : ""}
     <div class="btns">
       <a class="btn btn-dark" href="${PDF}#page=${l.page}" target="_blank" rel="noopener">Xem bài ${n} ở đây</a>
       <a class="btn btn-line" href="${PDF}" download>Tải báo cáo PDF</a>
@@ -655,6 +710,43 @@ addEventListener("scroll", () => {
   requestAnimationFrame(() => { onScroll(); ticking = false; });
 }, { passive: true });
 toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+/* ===== Ảnh minh họa: ẩn ảnh thiếu, bấm để phóng to ===== */
+function imgFail(img){
+  const g = img.closest(".gallery");
+  img.closest("figure").remove();
+  if (g && !g.children.length) g.closest(".block").remove();
+}
+const lb = $("lightbox");
+document.addEventListener("click", e => {
+  const f = e.target.closest(".gallery figure");
+  if (f) {
+    $("lbImg").src = f.dataset.src;
+    $("lbCap").textContent = f.dataset.cap;
+    lb.classList.add("show");
+  } else if (e.target.closest("#lightbox")) {
+    lb.classList.remove("show");
+  }
+});
+addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("show"); });
+
+/* ===== Biểu tượng tab: cắt tròn khuôn mặt từ ảnh đại diện ===== */
+if (PROFILE.avatar) {
+  const im = new Image();
+  im.onload = () => {
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 64;
+      const x = c.getContext("2d");
+      x.beginPath(); x.arc(32, 32, 32, 0, Math.PI * 2); x.clip();
+      const s = Math.min(im.width, im.height) / 1.6;
+      const cx = im.width * 0.57, cy = im.height * 0.36;
+      x.drawImage(im, cx - s / 2, cy - s / 2, s, s, 0, 0, 64, 64);
+      document.querySelector('link[rel="icon"]').href = c.toDataURL("image/png");
+    } catch (err) { /* mở file trên máy có thể bị chặn, giữ ảnh gốc */ }
+  };
+  im.src = PROFILE.avatar;
+}
 
 addEventListener("hashchange", route);
 route();
