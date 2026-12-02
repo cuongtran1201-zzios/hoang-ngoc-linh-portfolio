@@ -623,8 +623,8 @@ function renderLesson(n){
         <figcaption>${a.cap}</figcaption>
       </figure>`).join("")}</div></div>` : ""}
     <div class="btns">
-      <a class="btn btn-dark" href="${PDF}#page=${l.page}" target="_blank" rel="noopener">Xem bài ${n} ở đây</a>
-      <a class="btn btn-line" href="${PDF}" download>Tải báo cáo PDF</a>
+      <a class="btn btn-dark" href="bai${n}.pdf" target="_blank" rel="noopener">Xem bài ${n} ở đây</a>
+      <a class="btn btn-line" href="bai${n}.pdf" download>Tải bài ${n} (PDF)</a>
       <a class="btn btn-line" href="#du-an">Danh mục dự án</a>
     </div>
     <div class="pager">${LESSONS.map((_,i)=>`<a href="#bai-${i+1}" class="${i+1===n?'on':''}">Bài ${i+1}</a>`).join("")}</div>`;
